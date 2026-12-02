@@ -11,7 +11,7 @@ export interface CraftUniverseNavLink {
 export const DATABREW_PORTAL = {
   name: 'data BREW',
   nameKo: '데이터브루',
-  url: 'https://raspos.github.io/databrew/',
+  url: 'https://databrew.co.kr/',
   tagline: '독립 데이터저널리즘 프로젝트',
   copyright: '© databrew. All rights reserved.',
 };

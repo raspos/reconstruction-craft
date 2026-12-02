@@ -263,7 +263,7 @@ export const EndingResultScreen: React.FC<Props> = ({
           <div className="flex items-center justify-center gap-1.5 text-slate-400">
             <span>©</span>
             <a
-              href="https://raspos.github.io/databrew/"
+              href="https://databrew.co.kr/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#f2c4a0] hover:text-white underline font-bold transition-colors font-mono"

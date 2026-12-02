@@ -611,7 +611,7 @@ export const App: React.FC = () => {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-pixel">
           <div className="flex items-center gap-2">
             <a
-              href="https://raspos.github.io/databrew/"
+              href="https://databrew.co.kr/"
               target="_blank"
               rel="noreferrer"
               className="text-[#f2c4a0] hover:text-white font-bold font-mono transition-colors"
@@ -626,7 +626,7 @@ export const App: React.FC = () => {
 
           <div className="flex items-center gap-2 text-[11px] text-slate-500">
             <a
-              href="https://raspos.github.io/databrew/"
+              href="https://databrew.co.kr/"
               target="_blank"
               rel="noreferrer"
               className="text-[#f2c4a0] hover:text-white font-bold font-mono transition-colors"
