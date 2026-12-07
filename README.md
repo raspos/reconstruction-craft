@@ -153,8 +153,23 @@ npm run build
 ```
 
 ### GitHub Pages 배포
-`.github/workflows/deploy.yml` 파일이 포함되어 있어, GitHub 저장소의 `main` 브랜치에 푸시하면 자동으로 빌드 및 배포됩니다.
-배포 URL: `https://raspos.github.io/reconstruction-craft/`
+소스 브랜치는 `main`, 게시 브랜치는 `gh-pages`입니다. `.github/workflows/deploy.yml`은 `main` 푸시 및 수동 실행 시 프로덕션 빌드와 밸런스 시뮬레이션을 검증합니다. 소스 푸시만으로 운영 게시되지는 않습니다.
+
+운영 릴리스는 최신 `origin/main`과 일치하는 깨끗한 작업공간에서 다음 순서로 실행합니다. 원본에 미커밋 변경이 있으면 별도 작업트리를 사용합니다.
+
+```bash
+npm ci
+npm run test:sim
+npm run deploy -- --message "Deploy main <검증한 전체 소스 SHA>"
+```
+
+`npm run deploy`는 프로덕션 빌드 후 `dist`와 Jekyll 처리를 생략하는 `.nojekyll`을 `gh-pages`에 푸시합니다. 저장소 Pages 설정은 **Deploy from a branch → gh-pages / (root)**를 유지하며, GitHub의 `pages build and deployment` 실행이 게시를 완료합니다. `github-pages` 환경은 `gh-pages` 브랜치만 허용합니다. 소스 검증 작업에는 이 환경이나 Pages 쓰기 권한을 부여하지 않습니다.
+
+`public/CNAME`의 `reconstruction.databrew.co.kr`이 빌드에 포함되어야 합니다. 게시 후 Actions 실행의 성공과 `gh-pages` SHA를 확인하고, 운영 HTML·JS/CSS·대표 이미지가 로컬 `dist`와 일치하는지 검증합니다.
+
+운영 URL: `https://reconstruction.databrew.co.kr/`
+
+기존 URL: `https://raspos.github.io/reconstruction-craft/` (운영 도메인으로 리다이렉트)
 
 ---
 *CRAFT UNIVERSE: Personnel Craft · Hongdam Craft · Reconstruction Craft*
